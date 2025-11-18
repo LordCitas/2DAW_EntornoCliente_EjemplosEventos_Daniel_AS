@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo1</title>
+</head>
+<body style="display:flex; justify-content:center; align-items:center; background-color:bisque; height:100vh">
+    <ul class="lista">
+
+    </ul>
+    <button class="boton">Pulsa aquí</button>
+    <script>
+        
+        const boton = document.getElementsByClassName("boton");
+        const lista = document.getElementsByClassName("lista");
+
+        const nuevaLinea = function () {
+            let li = document.createElement("li");
+            let p = document.createElement("p");
+            p.innerText = "linea";
+            li.append(p);
+            lista[0].append(li);
+        };
+
+        boton[0].addEventListener("click", nuevaLinea);
+
+        lista.addEventListener("click", function(e){
+            if(e.target.tagName === "li"){
+                e.style.color = "blue";
+            }
+        })
+
+        
+    </script>
+</body>
+</html>
